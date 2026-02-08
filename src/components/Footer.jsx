@@ -28,7 +28,7 @@ const Footer = () => {
           <ul className="space-y-2 text-white/70">
             <li>📍 New York, USA</li>
             <li>📞 +1 234 567 890</li>
-            <li>✉️ info@foodhub.com</li>
+            <li>✉️ info@foodLab.com</li>
           </ul>
         </div>
         <div>
