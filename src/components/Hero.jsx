@@ -1,29 +1,58 @@
-import React from 'react'
-import heroImg from "../assets/rthero.jpg"
+import React from "react";
+import { motion } from "framer-motion";
+import heroImg from "../assets/rthero.jpg";
+
 const Hero = () => {
   return (
-    <section className='min-h-[70vh] bg-cover bg-center flex justify-center items-center'
-    style={{backgroundImage: `url(${heroImg})`}}>
-        <div className='absolute inset-0 '></div>
-        <div className='relative text-center text-white px-6 max-w-3x1'>
-       <h1 className='text-4xl md:text-5xl text-orange-500 font-bold mb-4'>
-             Discover your taste
-        </h1>
-         <h1 className="text-2xl md:text-3xl font-extrabold text-center leading-tight max-w-4xl">
-          Taste the Best  
-          <span className="text-orange-500">Food</span>  
-           in Your City
-        </h1>
-        <p className='text-lg md:text-xl text-slate-200 mb-6'>
-             Fresh ingredients, professional chefs, and unforgettable flavors —
-          delivered straight to your table.
-        </p>
-         <button className="bg-orange-600 px-6 py-3 rounded-xl text-lg transition duration-300 
-         hover:bg-orange-500 hover:scale-105">Explore Menu
-        </button>
-        </div>
-    </section>
-  )
-}
+    <section
+      className="min-h-[70vh] bg-cover bg-center flex justify-center items-center"
+      style={{ backgroundImage: `url(${heroImg})` }}
+    >
+      <div className="text-center text-white px-6">
+        
+        <motion.p
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Discover your taste
+        </motion.p>
 
-export default Hero
+        <motion.h1
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl md:text-4xl font-bold my-4"
+        >
+          Taste the Best
+          <span className="text-orange-500"> Food </span>
+          in Your City
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="max-w-xl mx-auto"
+        >
+          Fresh ingredients, professional chefs, and unforgettable flavors —
+          delivered straight to your table.
+        </motion.p>
+
+        <motion.button
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="mt-6 px-6 py-3 bg-orange-500 rounded-lg"
+        >
+          Explore Menu
+        </motion.button>
+
+      </div>
+    </section>
+  );
+};
+
+export default Hero;

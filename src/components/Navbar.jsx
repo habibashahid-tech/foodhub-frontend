@@ -1,49 +1,114 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 import { FaBars } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+
   return (
-     <header className='fixed top-0 w-full z-50'>
-    <nav className="backdrop-blur-md bg-black/70 border-b border-white/10">
-    <div className='max-w-7xl mx-auto px-6 py-4 flex items-center justify-between'>
-      <h1 className='text-2xl font-bold text-white tracking-wide'>Food
-        <span className='text-orange-500'>Lab</span>
-      </h1>
-       <ul className="hidden md:flex items-center gap-6 text-sm font-medium text-white/90">
-          {["Home","Menu","About","Contact"].map((item) =>(
-        <li key={item}
-        className='cursor-pointer hover:text-orange-400 transition'>
-          {item}
-        </li>
-          ))}
+    <header className="fixed top-0 w-full z-50">
+      <motion.nav
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="backdrop-blur-md bg-black/70 border-b border-white/10"
+      >
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+          {/* Logo */}
+          <motion.h1
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-3xl font-bold text-white tracking-wider"
+          >
+            Food
+            <motion.span
+              animate={{
+                color: ["#f97316", "#fb923c", "#f97316"],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+              }}
+              className="ml-1"
+            >
+              Hub
+            </motion.span>
+          </motion.h1>
+
+          {/* Desktop Menu */}
+          <ul className="hidden md:flex items-center gap-6 text-sm font-medium text-white/90">
+            {["Home", "Menu", "About", "Contact"].map((item) => (
+              <motion.li
+                key={item}
+                whileHover={{
+                  scale: 1.1,
+                  color: "#fb923c",
+                }}
+                transition={{ duration: 0.2 }}
+                className="cursor-pointer"
+              >
+                {item}
+              </motion.li>
+            ))}
           </ul>
-        <button className='border border-orange-400 text-orange-500 px-4 py-2 rounded-lg 
-        transition duration-300 hover:bg-orange-600 hover:text-white'>
-           Order now
-        </button>
-        <button onClick={() => setOpen(!open)}
-        className='md:hidden text-white text-2xl'>
-          <FaBars />
-        </button>
-        {open && (
-          <div className="md:hidden bg-black/90 px-6 pb-6">
-            <ul className="flex flex-col gap-4 text-white text-sm">
-              {["Home", "Menu", "About", "Contact"].map((item) => (
-                <li key={item} className="hover:text-orange-400 transition">
-                  {item}
-                </li>
-              ))}
-              <button className="mt-4 bg-orange-500 px-4 py-2 rounded text-sm font-semibold">
-                Order Now
-              </button>
-            </ul>
-          </div>
-        )}
+
+          {/* Desktop Button */}
+          <motion.button
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="hidden md:block border border-orange-400 text-orange-500 px-4 py-2 rounded-lg transition hover:bg-orange-600 hover:text-white"
+          >
+            Order Now
+          </motion.button>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden text-white text-2xl"
+          >
+            <FaBars />
+          </button>
         </div>
-    </nav>
 
- </header>
-  )
-}
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden bg-black/90 px-6 pb-6 overflow-hidden"
+            >
+              <ul className="flex flex-col gap-4 text-white text-sm">
+                {["Home", "Menu", "About", "Contact"].map((item) => (
+                  <motion.li
+                    key={item}
+                    whileHover={{ x: 10, color: "#fb923c" }}
+                    className="cursor-pointer"
+                  >
+                    {item}
+                  </motion.li>
+                ))}
 
-export default Navbar
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="mt-4 bg-orange-500 px-4 py-2 rounded text-sm font-semibold"
+                >
+                  Order Now
+                </motion.button>
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </header>
+  );
+};
+
+export default Navbar;
