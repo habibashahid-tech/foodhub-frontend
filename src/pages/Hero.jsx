@@ -5,7 +5,7 @@ import heroImg from "../assets/rthero.jpg";
 const Hero = () => {
   return (
     <section
-      className="min-h-[70vh] bg-cover bg-center flex justify-center items-center"
+      className="min-h-[70vh] bg-cover bg-center flex justify-center items-center font-serif"
       style={{ backgroundImage: `url(${heroImg})` }}
     >
       <div className="text-center text-white px-6">

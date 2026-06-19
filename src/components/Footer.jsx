@@ -4,7 +4,7 @@ import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-black text-white font-serif">
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
 

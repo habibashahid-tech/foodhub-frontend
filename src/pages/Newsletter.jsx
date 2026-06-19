@@ -4,7 +4,7 @@ import { FaPaperPlane } from "react-icons/fa";
 
 const Newsletter = () => {
   return (
-    <section className="bg-black text-white py-20">
+    <section className="bg-black text-white py-20 font-serif">
       <div className="max-w-7xl mx-auto px-6">
 
         <motion.div

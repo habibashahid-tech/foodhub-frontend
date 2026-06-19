@@ -4,7 +4,7 @@ import aboutImg from "../assets/rthero.jpg";
 
 const About = () => {
   return (
-    <section className="py-20 bg-black text-white">
+    <section className="py-20 bg-black text-white font-serif">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
 

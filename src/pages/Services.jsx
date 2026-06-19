@@ -4,7 +4,7 @@ import { FaUtensils, FaTruck, FaLeaf } from "react-icons/fa";
 
 const Services = () => {
   return (
-    <section className="py-20 bg-black text-white">
+    <section className="py-20 bg-black text-white font-serif">
       <div className="max-w-7xl mx-auto px-6">
 
         <motion.h2
