@@ -10,8 +10,6 @@ const MenuPreview = () => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
 
-const [menuItems, setMenuItems] = useState([]);
-
   const menuItems = [
     {
       id: 1,
