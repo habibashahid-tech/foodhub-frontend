@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 
 
-import Navbar from "./components/Navbar";
+
 import Footer from "./components/Footer";
 
 import MenuPreview from "./pages/MenuPreview";
@@ -11,6 +11,7 @@ import Contact from "./pages/Contact";
 import Reservation from "./pages/Reservation";
 
 import AdminLogin from "./pages/AdminLogin";
+import PublicLayout from "./components/PublicLayout";
 import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
 import MenuManager from "./pages/MenuManager";
@@ -19,6 +20,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./pages/AdminLayout";
 import Orders from "./pages/Orders";
 
+
 function App() {
   const [token, setToken] = useState(
     localStorage.getItem("token")
@@ -26,10 +28,10 @@ function App() {
 
   return (
     <BrowserRouter>
-
       <Routes>
-      
+        
         {/* PUBLIC ROUTES */}
+        
         <Route path="/" element={<Home />} />
         <Route path="/menu" element={<MenuPreview />} />
         <Route path="/contact" element={<Contact />} />
