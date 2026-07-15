@@ -1,16 +1,83 @@
-# React + Vite
+# 🍽️ Restaurant Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive restaurant website built with **React.js**, **Vite**, and **Tailwind CSS**. The website provides an elegant user interface for showcasing the restaurant, menu, services,reservation and contact information.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Responsive design for all devices
+- Modern UI with Tailwind CSS
+- Fast development using Vite
+- Reusable React components
+- Featuring an interactive menu
+- Table reservation interface
+- Online ordering, authentication
+- Smooth navigation between pages
+- Clean and organized project structure
+- Optimized for performance
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript (ES6+)
 
-## Expanding the ESLint configuration
+## 📂 Project Structure
+```
+src/
+├── assets/
+├── components/
+├── pages/
+├── App.jsx
+├── main.jsx
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📦 Installation
+
+1. Clone the repository
+
+```bash
+git clone habibashahid-tech/foodhub-frontend
+```
+
+2. Navigate to the project folder
+
+```bash
+cd foodhub-frontend
+
+```
+
+3. Install dependencies
+
+```bash
+npm install
+react
+react-router-dom
+axios
+react-icons
+
+```
+
+4. Start the development server
+
+```bash
+npm run dev
+```
+
+## 🏗️ Build for Production
+
+```bash
+npm run build
+
+
+## 🌐 Live Demo
+https://foodhub-frontend-sage.vercel.app
+
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+---
+
+Made with ❤️ using React, Vite, and Tailwind CSS.
